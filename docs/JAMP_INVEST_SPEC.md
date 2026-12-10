@@ -287,3 +287,8 @@ Each stage has its own acceptance gate. Completion of one stage does not imply r
 | INV-OD-06 | Define supported JAMP evidence adapter seam | Repository interface inspection and integration test | OPEN |
 | INV-OD-07 | Define quantitative metrics and formula versions | Independent calculation specification | OPEN |
 | INV-OD-08 | Define product/legal boundary by target jurisdiction | Qualified legal review | OPEN |
+
+
+## 15. Investor terminal UI contract
+
+The visual product experience is specified in [`JAMP_INVEST_UI_SPEC.md`](JAMP_INVEST_UI_SPEC.md). The interface is an asset-dossier research terminal, not a generic catalogue. It defines the overview workspace, canonical asset dossier, comparison view, image provenance/licensing contract, epistemic-state rendering, ten-dimension post-quantum screen, accessibility requirements, and staged UI acceptance criteria. The first UI slice may use clearly labelled local fixtures only; production market data remains blocked pending provider, licensing, identity, and API-contract review. The UI must reuse the existing JAMP frontend and authenticated BFF boundary; it must not create a parallel frontend or backend.
