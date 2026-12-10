@@ -210,6 +210,22 @@ function App() {
           </div>
         </header>
 
+        <nav aria-label="Мобильная навигация" className="sticky top-20 z-10 border-b border-jamp-line/60 bg-jamp-base/95 px-3 py-2 backdrop-blur-xl lg:hidden">
+          <div className="flex gap-2 overflow-x-auto" role="group" aria-label="Разделы JAMP">
+            {navigation.filter((item) => !item.planned).map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                aria-current={active === item.label ? "page" : undefined}
+                onClick={() => setActive(item.label)}
+                className={`shrink-0 rounded-lg border px-3 py-2 text-xs font-medium transition ${active === item.label ? "border-jamp-blue/30 bg-jamp-blue/10 text-sky-200" : "border-jamp-line text-slate-400 hover:bg-white/[.04] hover:text-slate-200"}`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+
         <div className={`mx-auto max-w-[1500px] px-5 py-8 md:px-10 md:py-10 ${["Модели и провайдеры", "Аномалии", "Настройки", "JAMP INVEST"].includes(active) ? "hidden" : ""}`}>
           <div className="mb-8 flex flex-col justify-between gap-5 xl:flex-row xl:items-end">
             <div><div className="mb-3 inline-flex items-center gap-2 rounded-full border border-jamp-blue/20 bg-jamp-blue/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-300"><span className="h-1.5 w-1.5 rounded-full bg-jamp-blue" /> Evidence Infrastructure</div><h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-4xl">От утверждения —<br className="hidden sm:block" /> к проверяемому доказательству.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">Единое рабочее пространство для проверки фактов, происхождения данных и будущих продуктов экосистемы JAMP.</p></div>
