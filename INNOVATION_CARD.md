@@ -105,3 +105,12 @@ Expected outputs are evidence packages and observed measurements, not predeclare
 - **Separate written authorization to merge into main:** NO
 
 This card authorizes documentation review only. It does not authorize implementation, production use, integration into main, or investment recommendations.
+
+
+### Additional interface acceptance criteria (UI contract)
+
+| ID | Criterion | Measurement method | Evidence required | Result |
+|---|---|---|---|---|
+| AC-11 | Investor interface is an asset-dossier terminal integrated into the existing JAMP frontend | Navigation and integration review | UI implementation PR, build and E2E evidence | NOT_RUN |
+| AC-12 | Asset imagery has source, license, attribution and safe fallback; demo data cannot be mistaken for live data | Media failure/licensing and demo-state tests | UI test artifacts and source/media register | NOT_RUN |
+| AC-13 | Post-quantum status is displayed as ten independent evidence dimensions, without an unsupported aggregate score | Adversarial UI review | Screenshot, component tests and evidence trace | NOT_RUN |
