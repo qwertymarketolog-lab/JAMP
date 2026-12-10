@@ -5,11 +5,13 @@ import { EvidenceGraph } from "./components/EvidenceGraph";
 import { Providers } from "./components/Providers";
 import { Anomalies } from "./components/Anomalies";
 import { Settings } from "./components/Settings";
+import { InvestTerminal } from "./features/invest/InvestTerminal";
 
-type IconName = "grid" | "scan" | "store" | "telegram" | "network" | "archive" | "settings";
+type IconName = "grid" | "scan" | "store" | "telegram" | "network" | "archive" | "settings" | "invest";
 
 const navigation: { label: string; icon: IconName; section: string; active?: boolean; planned?: boolean }[] = [
   { label: "Обзор", icon: "grid", section: "Рабочее пространство", active: true },
+  { label: "JAMP INVEST", icon: "invest", section: "Рабочее пространство" },
   { label: "Проверка утверждений", icon: "scan", section: "Рабочее пространство" },
   { label: "История", icon: "archive", section: "Рабочее пространство" },
   { label: "Аномалии", icon: "scan", section: "Рабочее пространство" },
@@ -29,6 +31,7 @@ function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: str
     network: <><circle cx="12" cy="5" r="2.5" /><circle cx="5" cy="18" r="2.5" /><circle cx="19" cy="18" r="2.5" /><path d="m10.8 7.2-4.5 8.5m7-8.5 4.5 8.5M7.5 18h9" /></>,
     archive: <><rect x="3" y="4" width="18" height="4" rx="1" /><path d="M5 8v12h14V8m-8 4h2" /></>,
     settings: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.1 1.9-2 3.4-2.2-.5a8 8 0 0 1-1.7 1l-.4 2.1h-4l-.4-2.1a8 8 0 0 1-1.7-1l-2.2.5-2-3.4 1.1-1.9a8 8 0 0 1 0-2l-1.1-1.9 2-3.4 2.2.5a8 8 0 0 1 1.7-1L10.3 5h4l.4 2.1a8 8 0 0 1 1.7 1l2.2-.5 2 3.4-1.1 1.9a8 8 0 0 1-.1 2.1Z" transform="translate(0 -2) scale(.9)" /></>,
+    invest: <><path d="M3 19h18M5 16l4-5 3 2 6-8" /><path d="M14 5h4v4" /></>,
   };
   return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
@@ -207,7 +210,7 @@ function App() {
           </div>
         </header>
 
-        <div className={`mx-auto max-w-[1500px] px-5 py-8 md:px-10 md:py-10 ${["Модели и провайдеры", "Аномалии", "Настройки"].includes(active) ? "hidden" : ""}`}>
+        <div className={`mx-auto max-w-[1500px] px-5 py-8 md:px-10 md:py-10 ${["Модели и провайдеры", "Аномалии", "Настройки", "JAMP INVEST"].includes(active) ? "hidden" : ""}`}>
           <div className="mb-8 flex flex-col justify-between gap-5 xl:flex-row xl:items-end">
             <div><div className="mb-3 inline-flex items-center gap-2 rounded-full border border-jamp-blue/20 bg-jamp-blue/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-300"><span className="h-1.5 w-1.5 rounded-full bg-jamp-blue" /> Evidence Infrastructure</div><h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-4xl">От утверждения —<br className="hidden sm:block" /> к проверяемому доказательству.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">Единое рабочее пространство для проверки фактов, происхождения данных и будущих продуктов экосистемы JAMP.</p></div>
             <div className="rounded-xl border border-jamp-line bg-jamp-panel/70 px-4 py-3"><div className="text-[10px] uppercase tracking-[0.16em] text-slate-500">Состояние интерфейса</div><div className="mt-1 flex items-center gap-2 text-sm font-medium text-jamp-amber"><span className="h-2 w-2 rounded-full bg-jamp-amber" /> BFF · API integration</div></div>
@@ -343,6 +346,7 @@ function App() {
         {active === "Модели и провайдеры" && <div className="mx-auto max-w-[1500px] px-5 py-8 md:px-10 md:py-10"><Providers /></div>}
         {active === "Аномалии" && <div className="mx-auto max-w-[1500px] px-5 py-8 md:px-10 md:py-10"><Anomalies /></div>}
         {active === "Настройки" && <div className="mx-auto max-w-[1500px] px-5 py-8 md:px-10 md:py-10"><Settings /></div>}
+        {active === "JAMP INVEST" && <div className="mx-auto max-w-[1600px] px-5 py-8 md:px-10 md:py-10"><InvestTerminal /></div>}
       </main>
     </div>
   );
